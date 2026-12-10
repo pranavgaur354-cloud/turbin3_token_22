@@ -1,0 +1,13 @@
+{
+  // The project builds with Rust 1.89 (rust-toolchain.toml), but the VS Code
+  // rust-analyzer extension is much newer and can no longer read 1.89's
+  // standard library (vec!, println!, todo! all show as "unresolved macro").
+  // Let rust-analyzer alone use the newer stable toolchain for analysis.
+  // `anchor build` / `cargo test` in the terminal still use 1.89.
+  "rust-analyzer.server.extraEnv": {
+    "RUSTUP_TOOLCHAIN": "stable"
+  },
+  // Separate target dir so the editor's checks (stable) and your terminal
+  // builds (1.89) don't keep invalidating each other's build cache.
+  "rust-analyzer.cargo.targetDir": true
+}

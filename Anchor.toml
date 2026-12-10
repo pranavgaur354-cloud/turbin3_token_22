@@ -1,0 +1,20 @@
+skip_local_validator = true
+
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+agent = "GC8Sox9TVzqEmtmjb1WHQGJw4FbbYayzGY4vv35TpUj8"
+turbin3_token_22 = "zEArQDET8oquX4oHXf7aRWUxeLtxESsGyiEMFJHHcC7"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

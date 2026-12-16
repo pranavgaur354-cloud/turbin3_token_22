@@ -1,0 +1,15 @@
+// Same fix as .vscode/settings.json: Zed's bundled rust-analyzer is too new to
+// read Rust 1.89's standard library, so let it analyse with the stable toolchain.
+// Terminal builds (`anchor build`, `cargo test`) still use 1.89.
+{
+  "lsp": {
+    "rust-analyzer": {
+      "binary": {
+        "env": { "RUSTUP_TOOLCHAIN": "stable" }
+      },
+      "initialization_options": {
+        "cargo": { "targetDir": true }
+      }
+    }
+  }
+}
